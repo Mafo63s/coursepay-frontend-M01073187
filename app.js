@@ -44,6 +44,9 @@ createApp({
     },
     cartTotalPrice() {
       return this.cart.reduce((total, item) => total + item.lesson.price * item.spaces, 0);
+    },
+    displayedLessons() {
+      return this.lessons;
     }
   },
   methods: {
@@ -103,6 +106,10 @@ createApp({
     },
     clearSearch() {
       this.searchQuery = '';
+    },
+    addToCart(lesson) {
+      // Full cart space management implemented in Commit #12
+      if (!lesson || lesson.spaces <= 0) return;
     },
     getImageUrl(filename) {
       return `${this.apiBaseUrl}/images/${filename}`;

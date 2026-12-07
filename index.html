@@ -169,6 +169,124 @@
               <span>Retry Connection</span>
             </button>
           </div>
+
+          <div v-else class="catalog-layout">
+            <aside class="catalog-sidebar">
+              <!-- Sort and Filter panels mount here -->
+            </aside>
+
+            <div class="catalog-main">
+              <div v-if="displayedLessons.length === 0" class="state-card">
+                <i class="fa-solid fa-book-open state-icon"></i>
+                <h3 class="empty-title">No matching classes found</h3>
+                <p class="state-text">
+                  Try clearing your current search or filters to view all ten weekly enrichment cohorts.
+                </p>
+              </div>
+
+              <div v-else class="lessons-grid">
+                <article
+                  v-for="lesson in displayedLessons"
+                  :key="lesson._id"
+                  class="lesson-card"
+                >
+                  <div class="lesson-card-top">
+                    <button
+                      type="button"
+                      class="lesson-photo-btn"
+                      v-on:click="selectedLesson = lesson"
+                    >
+                      <img
+                        :src="getImageUrl(lesson.image)"
+                        :alt="lesson.subject"
+                        class="lesson-photo"
+                        v-on:error="handleImageError"
+                      />
+                    </button>
+
+                    <div class="lesson-body">
+                      <div class="lesson-meta-top">
+                        <span class="lesson-schedule">
+                          {{ lesson.category }} &middot; {{ lesson.dayTime }}
+                        </span>
+                        <span class="lesson-icon-badge" :title="lesson.subject">
+                          <i :class="lesson.icon || 'fa-solid fa-graduation-cap'"></i>
+                        </span>
+                      </div>
+
+                      <h3 class="lesson-title">
+                        <button
+                          type="button"
+                          class="lesson-title-btn"
+                          v-on:click="selectedLesson = lesson"
+                        >
+                          {{ lesson.subject }}
+                        </button>
+                      </h3>
+
+                      <div class="lesson-submeta">
+                        <span class="submeta-teacher">
+                          <i class="fa-regular fa-user icon-forest"></i>
+                          <span>{{ lesson.teacherFirstName }} {{ lesson.teacherLastName }}</span>
+                        </span>
+                        <span aria-hidden="true">&middot;</span>
+                        <span class="submeta-location">
+                          <i class="fa-solid fa-location-dot icon-subtle"></i>
+                          <span>{{ lesson.location }}</span>
+                        </span>
+                      </div>
+
+                      <p class="lesson-description">{{ lesson.description }}</p>
+                    </div>
+                  </div>
+
+                  <div class="lesson-footer">
+                    <div class="lesson-pricing">
+                      <div class="price-row">
+                        <span class="price-amount tabular-nums">&pound;{{ lesson.price }}</span>
+                        <span class="price-unit">/ session</span>
+                      </div>
+                      <div
+                        class="spaces-row tabular-nums"
+                        :class="{
+                          'spaces-ok': lesson.spaces > 1,
+                          'spaces-low': lesson.spaces === 1,
+                          'spaces-none': lesson.spaces === 0
+                        }"
+                      >
+                        <i
+                          class="fa-solid"
+                          :class="lesson.spaces > 0 ? 'fa-circle-check' : 'fa-circle-xmark'"
+                        ></i>
+                        <span v-if="lesson.spaces > 1">{{ lesson.spaces }} spaces left</span>
+                        <span v-else-if="lesson.spaces === 1">1 space left</span>
+                        <span v-else>0 spaces left</span>
+                      </div>
+                    </div>
+
+                    <div class="lesson-actions">
+                      <button
+                        type="button"
+                        class="btn-secondary"
+                        v-on:click="selectedLesson = lesson"
+                      >
+                        Details
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-primary"
+                        :disabled="lesson.spaces <= 0"
+                        v-on:click="addToCart(lesson)"
+                      >
+                        <i v-if="lesson.spaces > 0" class="fa-solid fa-plus"></i>
+                        <span>Add to Cart</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
         </section>
       </div>
     </main>
