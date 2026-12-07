@@ -47,6 +47,41 @@ createApp({
     }
   },
   methods: {
+    fetchLessons() {
+      this.loading = true;
+      this.loadError = '';
+
+      return fetch(`${this.apiBaseUrl}/lessons`)
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`Unable to retrieve lessons (HTTP ${response.status})`);
+          }
+          return response.json();
+        })
+        .then((data) => {
+          const synced = this.applyCartReservations(data);
+          this.allLessonsCache = synced;
+          this.lessons = synced;
+        })
+        .catch((err) => {
+          console.error('Error loading lessons:', err);
+          this.loadError =
+            'Unable to load classes from the server right now. If the Render service is waking from sleep, wait a few seconds and click Retry.';
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    applyCartReservations(rawLessons) {
+      return rawLessons.map((lesson) => {
+        const inCart = this.cart.find((item) => item.lesson._id === lesson._id);
+        const reserved = inCart ? inCart.spaces : 0;
+        return {
+          ...lesson,
+          spaces: Math.max(0, Number(lesson.spaces) - reserved)
+        };
+      });
+    },
     toggleCartView() {
       if (this.cartTotalSpaces === 0 && !this.showCart) {
         return;
@@ -76,5 +111,13 @@ createApp({
       event.target.src =
         "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20fill%3D%22%23EAE5DC%22%20width%3D%22800%22%20height%3D%22600%22%2F%3E%3Ctext%20fill%3D%22%235C5852%22%20font-family%3D%22Georgia,serif%22%20font-size%3D%2224%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3ECoursepay%20London%20Cohort%3C%2Ftext%3E%3C%2Fsvg%3E";
     }
+  },
+  mounted() {
+    const params = new URLSearchParams(window.location.search);
+    const customApi = params.get('api');
+    if (customApi) {
+      this.apiBaseUrl = customApi.replace(/\/$/, '');
+    }
+    this.fetchLessons();
   }
 }).mount('#app');

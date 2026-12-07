@@ -144,7 +144,31 @@
         </section>
 
         <section id="activities-catalog" class="catalog-section container">
-          <!-- Catalog content mounts here -->
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Weekly Classes &amp; Clubs</h2>
+              <p class="section-subtitle">
+                Filter by specialist teacher, discipline, or borough, or sort by subject, location, price, or availability.
+              </p>
+            </div>
+            <div class="section-count tabular-nums">
+              Showing <strong>{{ lessons.length }}</strong> classes
+            </div>
+          </div>
+
+          <div v-if="loading" class="state-card">
+            <div class="spinner"></div>
+            <p class="state-text">Loading live cohort availability from MongoDB Atlas...</p>
+          </div>
+
+          <div v-else-if="loadError" class="state-card state-error">
+            <i class="fa-solid fa-circle-exclamation state-icon"></i>
+            <p class="state-text">{{ loadError }}</p>
+            <button type="button" class="btn-primary" v-on:click="fetchLessons">
+              <i class="fa-solid fa-rotate-right"></i>
+              <span>Retry Connection</span>
+            </button>
+          </div>
         </section>
       </div>
     </main>
