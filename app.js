@@ -18,6 +18,20 @@ createApp({
       selectedTeacherId: 'All',
       selectedCategory: 'All',
       selectedLocation: 'All',
+      categoryOptions: ['All', 'STEM', 'Tech', 'Strategy', 'Creative', 'Music', 'Athletics'],
+      locationOptions: [
+        'All',
+        'Camden',
+        'Hendon',
+        'Hampstead',
+        'Greenwich',
+        'Kensington',
+        'Westminster',
+        'Islington',
+        'Chelsea',
+        'Stratford',
+        'Richmond'
+      ],
       sortAttribute: 'subject',
       sortOrder: 'asc',
       sortOptions: [
@@ -60,6 +74,11 @@ createApp({
         this.selectedCategory !== 'All' ||
         this.selectedLocation !== 'All'
       );
+    },
+    selectedTeacherName() {
+      if (this.selectedTeacherId === 'All') return '';
+      const found = this.teachers.find((t) => t.teacherId === this.selectedTeacherId);
+      return found ? `${found.firstName} ${found.lastName}` : this.selectedTeacherId;
     },
     displayedLessons() {
       const filtered = this.lessons.filter((lesson) => {
@@ -126,6 +145,50 @@ createApp({
           spaces: Math.max(0, Number(lesson.spaces) - reserved)
         };
       });
+    },
+    fetchTeachers() {
+      return fetch(`${this.apiBaseUrl}/teachers`)
+        .then((res) => {
+          if (!res.ok) {
+            throw new Error(`Unable to retrieve teachers (${res.status})`);
+          }
+          return res.json();
+        })
+        .then((data) => {
+          this.teachers = data;
+        })
+        .catch((err) => {
+          console.error('Error loading teachers:', err);
+        });
+    },
+    selectTeacher(teacherId) {
+      this.selectedTeacherId = teacherId;
+      this.searchQuery = '';
+
+      if (teacherId === 'All') {
+        this.lessons = [...this.allLessonsCache];
+        return;
+      }
+
+      fetch(`${this.apiBaseUrl}/teachers/${encodeURIComponent(teacherId)}/lessons`)
+        .then((res) => {
+          if (!res.ok) {
+            throw new Error(`Unable to retrieve teacher lessons (${res.status})`);
+          }
+          return res.json();
+        })
+        .then((payload) => {
+          const teacherLessons = Array.isArray(payload.lessons) ? payload.lessons : [];
+          this.lessons = this.applyCartReservations(teacherLessons);
+        })
+        .catch((err) => {
+          console.error('Teacher lessons filter error:', err);
+          this.lessons = this.allLessonsCache.filter((l) => l.teacherId === teacherId);
+        });
+    },
+    getCategoryCount(category) {
+      if (category === 'All') return this.allLessonsCache.length;
+      return this.allLessonsCache.filter((l) => l.category === category).length;
     },
     toggleCartView() {
       if (this.cartTotalSpaces === 0 && !this.showCart) {
@@ -207,5 +270,6 @@ createApp({
       this.apiBaseUrl = customApi.replace(/\/$/, '');
     }
     this.fetchLessons();
+    this.fetchTeachers();
   }
 }).mount('#app');

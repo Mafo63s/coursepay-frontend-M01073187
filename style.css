@@ -892,3 +892,109 @@ button:disabled {
   padding: 0.2rem 0.55rem;
   border-radius: 0.35rem;
 }
+
+/* Teacher Filter, Discipline & Borough Pills */
+.filter-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.filter-row-btn {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.48rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.filter-row-btn:hover {
+  background-color: var(--bg-linen);
+  color: var(--ink);
+}
+
+.filter-row-btn.active {
+  background-color: var(--forest);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.teacher-btn-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.teacher-specialty {
+  font-size: 0.69rem;
+  font-weight: 400;
+  color: var(--subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 165px;
+}
+
+.filter-row-btn.active .teacher-specialty {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.count-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem;
+  background-color: var(--bg-stone);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.filter-row-btn.active .count-badge {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.pill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.4rem;
+  font-size: 0.76rem;
+  background-color: var(--bg-stone);
+  color: var(--muted);
+  transition: all 0.14s ease;
+}
+
+.pill-chip:hover {
+  background-color: #e7e2d8;
+  color: var(--ink);
+}
+
+.pill-chip.active {
+  background-color: var(--ink);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.pill-count {
+  font-size: 0.68rem;
+  opacity: 0.75;
+}
+
+.teacher-link:hover {
+  color: var(--forest);
+  text-decoration: underline;
+}

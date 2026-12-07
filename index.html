@@ -227,6 +227,100 @@
                   </button>
                 </div>
               </div>
+
+              <!-- Challenge 2: Specialist Teacher Selector -->
+              <div class="sidebar-panel">
+                <div class="panel-header">
+                  <span class="panel-title">
+                    <i class="fa-solid fa-chalkboard-user icon-forest"></i>
+                    <span>Specialist Teacher</span>
+                  </span>
+                  <button
+                    v-if="selectedTeacherId !== 'All'"
+                    type="button"
+                    class="text-link-btn"
+                    v-on:click="selectTeacher('All')"
+                  >
+                    All
+                  </button>
+                </div>
+
+                <div class="filter-stack">
+                  <button
+                    type="button"
+                    class="filter-row-btn"
+                    :class="{ active: selectedTeacherId === 'All' }"
+                    v-on:click="selectTeacher('All')"
+                  >
+                    <span>All Teachers</span>
+                    <span class="count-badge tabular-nums">{{ allLessonsCache.length }}</span>
+                  </button>
+
+                  <button
+                    v-for="teacher in teachers"
+                    :key="teacher.teacherId"
+                    type="button"
+                    class="filter-row-btn"
+                    :class="{ active: selectedTeacherId === teacher.teacherId }"
+                    v-on:click="selectTeacher(teacher.teacherId)"
+                  >
+                    <span class="teacher-btn-label">
+                      <span>{{ teacher.firstName }} {{ teacher.lastName }}</span>
+                      <small class="teacher-specialty">{{ teacher.specialty }}</small>
+                    </span>
+                    <span class="count-badge tabular-nums">
+                      {{ (teacher.lessons && teacher.lessons.length) || 2 }}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Discipline Filter -->
+              <div class="sidebar-panel">
+                <div class="panel-header">
+                  <span class="panel-title">Discipline</span>
+                </div>
+                <div class="chip-grid">
+                  <button
+                    v-for="cat in categoryOptions"
+                    :key="cat"
+                    type="button"
+                    class="pill-chip"
+                    :class="{ active: selectedCategory === cat }"
+                    v-on:click="selectedCategory = cat"
+                  >
+                    <span>{{ cat }}</span>
+                    <span class="pill-count tabular-nums">{{ getCategoryCount(cat) }}</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- London Borough Filter -->
+              <div class="sidebar-panel">
+                <div class="panel-header">
+                  <span class="panel-title">London Borough</span>
+                  <button
+                    v-if="selectedLocation !== 'All'"
+                    type="button"
+                    class="text-link-btn"
+                    v-on:click="selectedLocation = 'All'"
+                  >
+                    All
+                  </button>
+                </div>
+                <div class="chip-grid">
+                  <button
+                    v-for="loc in locationOptions"
+                    :key="loc"
+                    type="button"
+                    class="pill-chip"
+                    :class="{ active: selectedLocation === loc }"
+                    v-on:click="selectedLocation = loc"
+                  >
+                    {{ loc }}
+                  </button>
+                </div>
+              </div>
             </aside>
 
             <div class="catalog-main">
@@ -235,6 +329,9 @@
                   <span class="filter-label">Active query:</span>
                   <span v-if="searchQuery.trim()" class="filter-chip">
                     &ldquo;{{ searchQuery.trim() }}&rdquo; (via /search API)
+                  </span>
+                  <span v-if="selectedTeacherId !== 'All'" class="filter-chip">
+                    Teacher: {{ selectedTeacherName }}
                   </span>
                   <span v-if="selectedCategory !== 'All'" class="filter-chip">
                     {{ selectedCategory }}
@@ -300,10 +397,15 @@
                       </h3>
 
                       <div class="lesson-submeta">
-                        <span class="submeta-teacher">
+                        <button
+                          type="button"
+                          class="submeta-teacher teacher-link"
+                          v-on:click="selectTeacher(lesson.teacherId)"
+                          title="View all classes taught by this specialist"
+                        >
                           <i class="fa-regular fa-user icon-forest"></i>
                           <span>{{ lesson.teacherFirstName }} {{ lesson.teacherLastName }}</span>
-                        </span>
+                        </button>
                         <span aria-hidden="true">&middot;</span>
                         <span class="submeta-location">
                           <i class="fa-solid fa-location-dot icon-subtle"></i>
