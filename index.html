@@ -487,25 +487,25 @@
           </div>
         </div>
 
-        <div v-if="cart.length === 0" class="state-card">
-          <i class="fa-solid fa-bag-shopping state-icon"></i>
-          <h2 class="empty-title">Your shopping cart is empty</h2>
-          <p class="state-text">
-            All reserved spaces have been returned to the catalog. Return to the lessons list to choose a class.
-          </p>
-          <button type="button" class="btn-primary" v-on:click="openCatalogView">
-            Return to Lessons
-          </button>
-        </div>
-
-        <div v-else class="cart-grid">
+        <div class="cart-grid">
           <!-- Left Column: Added Lessons List -->
           <section class="cart-items-panel" aria-label="Lessons in shopping cart">
             <div class="cart-panel-header">
               <h2 class="cart-panel-title">Reserved Cohort Spaces</h2>
             </div>
 
-            <div class="cart-items-list">
+            <div v-if="cart.length === 0" class="empty-cart-inline">
+              <i class="fa-solid fa-bag-shopping state-icon"></i>
+              <h3 class="empty-title">Your shopping cart is empty</h3>
+              <p class="state-text">
+                All reserved spaces have been returned to the catalog. Return to the lessons list to add a class.
+              </p>
+              <button type="button" class="btn-primary" v-on:click="openCatalogView">
+                Return to Lessons
+              </button>
+            </div>
+
+            <div v-else class="cart-items-list">
               <article v-for="item in cart" :key="item.lesson._id" class="cart-item-row">
                 <div class="cart-item-info">
                   <img
@@ -570,9 +570,113 @@
             </div>
           </section>
 
-          <!-- Right Column: Checkout Form Mounts Here -->
+          <!-- Right Column: Student & Parent Checkout Form -->
           <aside class="checkout-panel">
-            <!-- Checkout Form inserted in Commit #15 -->
+            <form class="checkout-card" v-on:submit.prevent="submitCheckout" novalidate>
+              <div class="cart-panel-header">
+                <h2 class="cart-panel-title">Student &amp; Parent Checkout</h2>
+                <p class="checkout-subtitle">
+                  Provide valid contact details to confirm cohort placement.
+                </p>
+              </div>
+
+              <div class="checkout-form-body">
+                <div class="form-field">
+                  <label for="checkout-name" class="field-label">
+                    Full Name <span class="required-mark">*</span>
+                  </label>
+                  <div class="input-status-wrap">
+                    <input
+                      id="checkout-name"
+                      type="text"
+                      v-model="checkoutForm.name"
+                      v-on:input="touchCheckoutField('name')"
+                      placeholder="e.g. Eleanor Vance"
+                      class="field-input"
+                      :class="{
+                        'is-valid': isNameValid,
+                        'is-invalid': checkoutTouched.name && checkoutForm.name.length > 0 && !isNameValid
+                      }"
+                    />
+                    <i v-if="isNameValid" class="fa-solid fa-circle-check field-status-icon valid"></i>
+                    <i
+                      v-else-if="checkoutTouched.name && checkoutForm.name.length > 0"
+                      class="fa-solid fa-circle-exclamation field-status-icon invalid"
+                    ></i>
+                  </div>
+                  <p
+                    v-if="checkoutTouched.name && !isNameValid"
+                    class="field-hint error"
+                  >
+                    Name must contain letters and spaces only.
+                  </p>
+                  <p v-else class="field-hint">Letters and spaces only.</p>
+                </div>
+
+                <div class="form-field">
+                  <label for="checkout-phone" class="field-label">
+                    Phone Number <span class="required-mark">*</span>
+                  </label>
+                  <div class="input-status-wrap">
+                    <input
+                      id="checkout-phone"
+                      type="tel"
+                      v-model="checkoutForm.phone"
+                      v-on:input="touchCheckoutField('phone')"
+                      placeholder="e.g. 07911123456"
+                      class="field-input"
+                      :class="{
+                        'is-valid': isPhoneValid,
+                        'is-invalid': checkoutTouched.phone && checkoutForm.phone.length > 0 && !isPhoneValid
+                      }"
+                    />
+                    <i v-if="isPhoneValid" class="fa-solid fa-circle-check field-status-icon valid"></i>
+                    <i
+                      v-else-if="checkoutTouched.phone && checkoutForm.phone.length > 0"
+                      class="fa-solid fa-circle-exclamation field-status-icon invalid"
+                    ></i>
+                  </div>
+                  <p
+                    v-if="checkoutTouched.phone && !isPhoneValid"
+                    class="field-hint error"
+                  >
+                    Phone number must contain numbers (digits) only.
+                  </p>
+                  <p v-else class="field-hint">Numbers only.</p>
+                </div>
+
+                <div class="order-summary-box">
+                  <div class="summary-row">
+                    <span>Reserved Spaces</span>
+                    <strong class="tabular-nums">{{ cartTotalSpaces }}</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Registration Fee</span>
+                    <span class="fee-waived">&pound;0.00 (Waived)</span>
+                  </div>
+                  <div class="summary-row summary-total">
+                    <span>Total Payable</span>
+                    <span class="tabular-nums">&pound;{{ cartTotalPrice }}</span>
+                  </div>
+                </div>
+
+                <div v-if="checkoutError" class="checkout-error-box">
+                  <i class="fa-solid fa-circle-exclamation"></i>
+                  <span>{{ checkoutError }}</span>
+                </div>
+
+                <button
+                  type="submit"
+                  class="btn-primary checkout-submit-btn"
+                  :disabled="!canCheckout || submittingOrder"
+                >
+                  <i v-if="!submittingOrder" class="fa-solid fa-check"></i>
+                  <span>
+                    {{ submittingOrder ? 'Submitting Order...' : `Checkout · £${cartTotalPrice}` }}
+                  </span>
+                </button>
+              </div>
+            </form>
           </aside>
         </div>
       </div>

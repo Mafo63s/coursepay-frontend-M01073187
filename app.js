@@ -68,6 +68,17 @@ createApp({
     cartTotalPrice() {
       return this.cart.reduce((total, item) => total + item.lesson.price * item.spaces, 0);
     },
+    isNameValid() {
+      const trimmed = this.checkoutForm.name.trim();
+      return trimmed.length > 0 && /^[A-Za-z\s]+$/.test(trimmed);
+    },
+    isPhoneValid() {
+      const trimmed = this.checkoutForm.phone.trim();
+      return trimmed.length > 0 && /^[0-9]+$/.test(trimmed);
+    },
+    canCheckout() {
+      return this.cart.length > 0 && this.isNameValid && this.isPhoneValid;
+    },
     hasActiveFilters() {
       return (
         this.searchQuery.trim().length > 0 ||
@@ -357,6 +368,12 @@ createApp({
       const countToRestore = this.cart[index].spaces;
       this.adjustLessonSpaces(lessonId, countToRestore);
       this.cart.splice(index, 1);
+    },
+    touchCheckoutField(field) {
+      this.checkoutTouched[field] = true;
+    },
+    submitCheckout() {
+      // Order POST and lesson spaces PUT connected in Commit #16
     },
     getImageUrl(filename) {
       return `${this.apiBaseUrl}/images/${filename}`;
