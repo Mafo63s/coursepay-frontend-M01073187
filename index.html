@@ -471,6 +471,111 @@
           </div>
         </section>
       </div>
+
+      <!-- VIEW 2: Dedicated Shopping Cart & Checkout Page -->
+      <div v-else class="cart-page container">
+        <div class="cart-page-top">
+          <button type="button" class="back-link-btn" v-on:click="toggleCartView">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Activities Catalog</span>
+          </button>
+          <div class="cart-page-heading">
+            <h1 class="section-title">Shopping Cart &amp; Enrolment Checkout</h1>
+            <p class="section-subtitle tabular-nums">
+              {{ cartTotalSpaces }} {{ cartTotalSpaces === 1 ? 'space' : 'spaces' }} reserved across {{ cart.length }} {{ cart.length === 1 ? 'class' : 'classes' }}
+            </p>
+          </div>
+        </div>
+
+        <div v-if="cart.length === 0" class="state-card">
+          <i class="fa-solid fa-bag-shopping state-icon"></i>
+          <h2 class="empty-title">Your shopping cart is empty</h2>
+          <p class="state-text">
+            All reserved spaces have been returned to the catalog. Return to the lessons list to choose a class.
+          </p>
+          <button type="button" class="btn-primary" v-on:click="openCatalogView">
+            Return to Lessons
+          </button>
+        </div>
+
+        <div v-else class="cart-grid">
+          <!-- Left Column: Added Lessons List -->
+          <section class="cart-items-panel" aria-label="Lessons in shopping cart">
+            <div class="cart-panel-header">
+              <h2 class="cart-panel-title">Reserved Cohort Spaces</h2>
+            </div>
+
+            <div class="cart-items-list">
+              <article v-for="item in cart" :key="item.lesson._id" class="cart-item-row">
+                <div class="cart-item-info">
+                  <img
+                    :src="getImageUrl(item.lesson.image)"
+                    :alt="item.lesson.subject"
+                    class="cart-item-thumb"
+                    v-on:error="handleImageError"
+                  />
+                  <div class="cart-item-details">
+                    <div class="cart-item-category">
+                      <i :class="item.lesson.icon"></i>
+                      <span>{{ item.lesson.category }} &middot; {{ item.lesson.dayTime }}</span>
+                    </div>
+                    <h3 class="cart-item-title">{{ item.lesson.subject }}</h3>
+                    <div class="cart-item-meta">
+                      {{ item.lesson.teacherFirstName }} {{ item.lesson.teacherLastName }} &middot; {{ item.lesson.location }}
+                    </div>
+                    <div class="cart-item-unit tabular-nums">
+                      &pound;{{ item.lesson.price }} per space &middot; {{ item.lesson.spaces }} remaining in cohort
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cart-item-controls">
+                  <div class="cart-item-subtotal tabular-nums">
+                    &pound;{{ item.lesson.price * item.spaces }}
+                  </div>
+
+                  <div class="cart-qty-actions">
+                    <div class="qty-stepper">
+                      <button
+                        type="button"
+                        class="stepper-btn"
+                        v-on:click="decrementCartItem(item.lesson._id)"
+                        aria-label="Remove one space"
+                      >
+                        <i class="fa-solid fa-minus"></i>
+                      </button>
+                      <span class="stepper-value tabular-nums">{{ item.spaces }}</span>
+                      <button
+                        type="button"
+                        class="stepper-btn"
+                        :disabled="item.lesson.spaces <= 0"
+                        v-on:click="addToCart(item.lesson)"
+                        aria-label="Add one space"
+                      >
+                        <i class="fa-solid fa-plus"></i>
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      class="remove-item-btn"
+                      v-on:click="removeCartItem(item.lesson._id)"
+                    >
+                      <i class="fa-regular fa-trash-can"></i>
+                      <span>Remove</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Right Column: Checkout Form Mounts Here -->
+          <aside class="checkout-panel">
+            <!-- Checkout Form inserted in Commit #15 -->
+          </aside>
+        </div>
+      </div>
     </main>
 
     <!-- Bottom-Right Reservation Toast -->

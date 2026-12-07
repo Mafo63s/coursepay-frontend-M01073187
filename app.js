@@ -338,6 +338,26 @@ createApp({
         this.selectedLesson.spaces = Math.max(0, this.selectedLesson.spaces + delta);
       }
     },
+    decrementCartItem(lessonId) {
+      const index = this.cart.findIndex((item) => item.lesson._id === lessonId);
+      if (index === -1) return;
+
+      this.adjustLessonSpaces(lessonId, 1);
+
+      if (this.cart[index].spaces > 1) {
+        this.cart[index].spaces -= 1;
+      } else {
+        this.cart.splice(index, 1);
+      }
+    },
+    removeCartItem(lessonId) {
+      const index = this.cart.findIndex((item) => item.lesson._id === lessonId);
+      if (index === -1) return;
+
+      const countToRestore = this.cart[index].spaces;
+      this.adjustLessonSpaces(lessonId, countToRestore);
+      this.cart.splice(index, 1);
+    },
     getImageUrl(filename) {
       return `${this.apiBaseUrl}/images/${filename}`;
     },
