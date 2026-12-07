@@ -126,6 +126,7 @@ createApp({
           const synced = this.applyCartReservations(data);
           this.allLessonsCache = synced;
           this.lessons = synced;
+          this.fetchAllEnrolments(synced);
         })
         .catch((err) => {
           console.error('Error loading lessons:', err);
@@ -189,6 +190,32 @@ createApp({
     getCategoryCount(category) {
       if (category === 'All') return this.allLessonsCache.length;
       return this.allLessonsCache.filter((l) => l.category === category).length;
+    },
+    fetchLessonEnrolment(lessonId) {
+      return fetch(`${this.apiBaseUrl}/enrolment/${encodeURIComponent(lessonId)}`)
+        .then((res) => {
+          if (!res.ok) return null;
+          return res.json();
+        })
+        .then((data) => {
+          if (data && typeof data.enrolled === 'number') {
+            this.enrolments = {
+              ...this.enrolments,
+              [lessonId]: data.enrolled
+            };
+          }
+        })
+        .catch(() => {});
+    },
+    fetchAllEnrolments(lessonsList) {
+      lessonsList.forEach((lesson) => {
+        if (lesson && lesson._id) {
+          this.fetchLessonEnrolment(lesson._id);
+        }
+      });
+    },
+    getEnrolledCount(lessonId) {
+      return this.enrolments[lessonId] || 0;
     },
     toggleCartView() {
       if (this.cartTotalSpaces === 0 && !this.showCart) {

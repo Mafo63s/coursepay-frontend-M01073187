@@ -998,3 +998,11 @@ button:disabled {
   color: var(--forest);
   text-decoration: underline;
 }
+
+.submeta-enrolment {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--forest);
+  font-weight: 500;
+}

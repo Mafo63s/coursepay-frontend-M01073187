@@ -411,6 +411,11 @@
                           <i class="fa-solid fa-location-dot icon-subtle"></i>
                           <span>{{ lesson.location }}</span>
                         </span>
+                        <span aria-hidden="true">&middot;</span>
+                        <span class="submeta-enrolment tabular-nums" title="Purchased slots from /enrolment/:lessonid">
+                          <i class="fa-solid fa-user-check icon-forest"></i>
+                          <span>{{ getEnrolledCount(lesson._id) }} enrolled</span>
+                        </span>
                       </div>
 
                       <p class="lesson-description">{{ lesson.description }}</p>
