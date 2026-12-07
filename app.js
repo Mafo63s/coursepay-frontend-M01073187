@@ -218,6 +218,19 @@ createApp({
     getEnrolledCount(lessonId) {
       return this.enrolments[lessonId] || 0;
     },
+    getCartQuantityForLesson(lessonId) {
+      const found = this.cart.find((item) => item.lesson._id === lessonId);
+      return found ? found.spaces : 0;
+    },
+    handleKeydown(event) {
+      if (event.key === 'Escape') {
+        if (this.orderConfirmation) {
+          this.orderConfirmation = null;
+        } else if (this.selectedLesson) {
+          this.selectedLesson = null;
+        }
+      }
+    },
     toggleCartView() {
       if (this.cartTotalSpaces === 0 && !this.showCart) {
         return;
@@ -341,5 +354,9 @@ createApp({
     }
     this.fetchLessons();
     this.fetchTeachers();
+    window.addEventListener('keydown', this.handleKeydown);
+  },
+  beforeUnmount() {
+    window.removeEventListener('keydown', this.handleKeydown);
   }
 }).mount('#app');

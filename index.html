@@ -495,6 +495,106 @@
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
+
+    <!-- Lesson Quick-View Detail Modal -->
+    <div
+      v-if="selectedLesson"
+      class="modal-backdrop"
+      v-on:click.self="selectedLesson = null"
+    >
+      <div
+        class="detail-modal"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="selectedLesson.subject"
+      >
+        <div class="detail-modal-media">
+          <img
+            :src="getImageUrl(selectedLesson.image)"
+            :alt="selectedLesson.subject"
+            class="detail-photo"
+            v-on:error="handleImageError"
+          />
+        </div>
+
+        <div class="detail-modal-content">
+          <div class="detail-top">
+            <div class="detail-header-row">
+              <span class="lesson-schedule">
+                <i :class="selectedLesson.icon"></i>
+                &nbsp;{{ selectedLesson.category }} &middot; {{ selectedLesson.dayTime }}
+              </span>
+              <button
+                type="button"
+                class="icon-close-btn"
+                v-on:click="selectedLesson = null"
+                aria-label="Close lesson details"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <h3 class="detail-title">{{ selectedLesson.subject }}</h3>
+
+            <div class="lesson-submeta">
+              <span class="submeta-teacher">
+                <i class="fa-regular fa-user icon-forest"></i>
+                <span>{{ selectedLesson.teacherFirstName }} {{ selectedLesson.teacherLastName }}</span>
+              </span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="submeta-location">
+                <i class="fa-solid fa-location-dot icon-subtle"></i>
+                <span>{{ selectedLesson.location }} Campus</span>
+              </span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="submeta-enrolment tabular-nums">
+                <i class="fa-solid fa-user-check icon-forest"></i>
+                <span>{{ getEnrolledCount(selectedLesson._id) }} enrolled</span>
+              </span>
+            </div>
+
+            <p class="detail-description">{{ selectedLesson.description }}</p>
+
+            <div class="detail-highlights">
+              <div class="highlight-item">
+                <i class="fa-solid fa-shield-halved icon-forest"></i>
+                <span>Enhanced DBS-certified specialist &middot; All studio materials included</span>
+              </div>
+              <div class="highlight-item tabular-nums">
+                <i class="fa-regular fa-clock icon-forest"></i>
+                <span>5-student cohort cap &middot; {{ selectedLesson.spaces }} spaces available</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-footer">
+            <div>
+              <span class="price-amount tabular-nums">&pound;{{ selectedLesson.price }}</span>
+              <span class="price-unit"> / session</span>
+            </div>
+            <div class="lesson-actions">
+              <button
+                v-if="getCartQuantityForLesson(selectedLesson._id) > 0"
+                type="button"
+                class="btn-secondary"
+                v-on:click="showCart = true; selectedLesson = null"
+              >
+                In Cart ({{ getCartQuantityForLesson(selectedLesson._id) }})
+              </button>
+              <button
+                type="button"
+                class="btn-primary"
+                :disabled="selectedLesson.spaces <= 0"
+                v-on:click="addToCart(selectedLesson)"
+              >
+                <i v-if="selectedLesson.spaces > 0" class="fa-solid fa-plus"></i>
+                <span>Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
