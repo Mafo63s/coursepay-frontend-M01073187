@@ -69,8 +69,83 @@
     </header>
 
     <main class="main-content">
-      <div class="container">
-        <!-- Views will mount here -->
+      <!-- VIEW 1: Activities Catalog Experience -->
+      <div v-if="!showCart" class="catalog-view">
+        <section class="hero-section">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <div class="hero-copy-top">
+                <p class="eyebrow">London After-School Network &middot; Ages 6&ndash;16</p>
+                <h1 class="hero-title">
+                  After-school classes led by London specialists.
+                </h1>
+                <p class="hero-subtitle">
+                  Small-group enrichment in mathematics, robotics, laboratory sciences, chess, fine arts, music, and athletics across ten London boroughs.
+                </p>
+
+                <div class="hero-search-bar">
+                  <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input
+                      type="text"
+                      v-model="searchQuery"
+                      v-on:input="onSearchInput"
+                      placeholder="Search subject, borough, teacher, price, or spaces..."
+                      aria-label="Search after-school lessons"
+                      class="search-input"
+                    />
+                    <button
+                      v-if="searchQuery"
+                      type="button"
+                      class="search-clear-btn"
+                      v-on:click="clearSearch"
+                      aria-label="Clear search query"
+                    >
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+                  <button type="button" class="btn-primary hero-cta" v-on:click="scrollToCatalog">
+                    Browse Classes
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-metrics">
+                <div class="metric-item">
+                  <div class="metric-value tabular-nums">5 max</div>
+                  <div class="metric-label">Students per cohort</div>
+                </div>
+                <div class="metric-item metric-divider">
+                  <div class="metric-value tabular-nums">10 hubs</div>
+                  <div class="metric-label">London boroughs</div>
+                </div>
+                <div class="metric-item metric-divider">
+                  <div class="metric-value tabular-nums">{{ teachers.length || 5 }} tutors</div>
+                  <div class="metric-label">Specialist mentors</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <div class="hero-photo-card">
+                <img
+                  :src="heroImageUrl"
+                  alt="Students building a sensor robot with their mentor in a London studio"
+                  class="hero-photo"
+                  v-on:error="handleImageError"
+                />
+                <div class="hero-photo-caption">
+                  <p class="caption-eyebrow">Term Enrolment &middot; Live Cohort Availability</p>
+                  <h2 class="caption-heading">Hands-on mentorship after school hours</h2>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="activities-catalog" class="catalog-section container">
+          <!-- Catalog content mounts here -->
+        </section>
       </div>
     </main>
   </div>

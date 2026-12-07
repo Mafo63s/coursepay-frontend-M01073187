@@ -57,6 +57,18 @@ createApp({
     openCatalogView() {
       this.showCart = false;
     },
+    scrollToCatalog() {
+      const section = document.getElementById('activities-catalog');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+      }
+    },
+    onSearchInput() {
+      // Backend search handler connected in Commit #9
+    },
+    clearSearch() {
+      this.searchQuery = '';
+    },
     getImageUrl(filename) {
       return `${this.apiBaseUrl}/images/${filename}`;
     },
