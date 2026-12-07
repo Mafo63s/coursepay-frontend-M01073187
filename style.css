@@ -142,3 +142,106 @@ button:disabled {
   background-color: var(--bg-stone);
   color: var(--ink);
 }
+
+/* Sticky 3-Zone Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  height: 4.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--ink);
+}
+
+.nav-link.active {
+  border-bottom-color: var(--forest);
+}
+
+.cart-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--ink);
+  transition: all 0.15s ease;
+}
+
+.cart-toggle-btn.has-items {
+  background-color: var(--forest);
+  border-color: var(--forest);
+  color: #ffffff;
+}
+
+.cart-toggle-btn.has-items:hover:not(:disabled) {
+  background-color: var(--forest-hover);
+  border-color: var(--forest-hover);
+}
+
+.cart-toggle-btn:disabled {
+  background-color: var(--bg-stone);
+  border-color: var(--border);
+  color: #9a948c;
+  opacity: 0.8;
+}
+
+.cart-count-pill {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.1rem 0.42rem;
+  border-radius: 0.32rem;
+  background-color: var(--bg-stone);
+  color: var(--muted);
+}
+
+.cart-toggle-btn.has-items .cart-count-pill {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.main-content {
+  flex: 1;
+}

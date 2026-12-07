@@ -27,8 +27,51 @@
 </head>
 <body>
   <div id="app" v-cloak>
-    <main class="container">
-      <h1>Coursepay</h1>
+    <!-- Sticky 3-Zone Editorial Navigation Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="brand-wordmark" v-on:click.prevent="openCatalogView">
+          Coursepay
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <button
+            type="button"
+            class="nav-link"
+            :class="{ active: !showCart }"
+            v-on:click="openCatalogView"
+          >
+            Activities
+          </button>
+          <a href="#activities-catalog" class="nav-link" v-on:click="openCatalogView">
+            Specialists
+          </a>
+          <a href="#parent-reviews" class="nav-link" v-on:click="openCatalogView">
+            Reviews
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="cart-toggle-btn"
+            :class="{ 'has-items': cartTotalSpaces > 0, 'is-active': showCart }"
+            :disabled="cartTotalSpaces === 0 && !showCart"
+            v-on:click="toggleCartView"
+            aria-label="Toggle shopping cart page"
+          >
+            <i class="fa-solid" :class="showCart ? 'fa-arrow-left' : 'fa-bag-shopping'"></i>
+            <span>{{ showCart ? 'Lessons' : 'Shopping Cart' }}</span>
+            <span class="cart-count-pill tabular-nums">{{ cartTotalSpaces }}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <!-- Views will mount here -->
+      </div>
     </main>
   </div>
 

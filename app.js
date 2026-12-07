@@ -47,6 +47,16 @@ createApp({
     }
   },
   methods: {
+    toggleCartView() {
+      if (this.cartTotalSpaces === 0 && !this.showCart) {
+        return;
+      }
+      this.showCart = !this.showCart;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    openCatalogView() {
+      this.showCart = false;
+    },
     getImageUrl(filename) {
       return `${this.apiBaseUrl}/images/${filename}`;
     },
