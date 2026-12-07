@@ -20,6 +20,13 @@ createApp({
       selectedLocation: 'All',
       sortAttribute: 'subject',
       sortOrder: 'asc',
+      sortOptions: [
+        { key: 'subject', label: 'Subject' },
+        { key: 'location', label: 'Location' },
+        { key: 'price', label: 'Price' },
+        { key: 'spaces', label: 'Availability (Spaces)' },
+        { key: 'teacher', label: 'Teacher' }
+      ],
       selectedLesson: null,
       toastMessage: '',
       checkoutForm: {
@@ -46,7 +53,33 @@ createApp({
       return this.cart.reduce((total, item) => total + item.lesson.price * item.spaces, 0);
     },
     displayedLessons() {
-      return this.lessons;
+      const filtered = this.lessons.filter((lesson) => {
+        const matchesCategory =
+          this.selectedCategory === 'All' || lesson.category === this.selectedCategory;
+        const matchesLocation =
+          this.selectedLocation === 'All' || lesson.location === this.selectedLocation;
+        return matchesCategory && matchesLocation;
+      });
+
+      const direction = this.sortOrder === 'asc' ? 1 : -1;
+
+      return [...filtered].sort((a, b) => {
+        if (this.sortAttribute === 'price') {
+          return (Number(a.price) - Number(b.price)) * direction;
+        }
+        if (this.sortAttribute === 'spaces') {
+          return (Number(a.spaces) - Number(b.spaces)) * direction;
+        }
+        if (this.sortAttribute === 'location') {
+          return String(a.location).localeCompare(String(b.location)) * direction;
+        }
+        if (this.sortAttribute === 'teacher') {
+          const teacherA = `${a.teacherFirstName || ''} ${a.teacherLastName || ''}`.trim();
+          const teacherB = `${b.teacherFirstName || ''} ${b.teacherLastName || ''}`.trim();
+          return teacherA.localeCompare(teacherB) * direction;
+        }
+        return String(a.subject).localeCompare(String(b.subject)) * direction;
+      });
     }
   },
   methods: {

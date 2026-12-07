@@ -152,7 +152,9 @@
               </p>
             </div>
             <div class="section-count tabular-nums">
-              Showing <strong>{{ lessons.length }}</strong> classes
+              <span>
+                Showing <strong>{{ displayedLessons.length }}</strong> of {{ allLessonsCache.length || lessons.length }} classes
+              </span>
             </div>
           </div>
 
@@ -172,7 +174,51 @@
 
           <div v-else class="catalog-layout">
             <aside class="catalog-sidebar">
-              <!-- Sort and Filter panels mount here -->
+              <!-- Sort Controls Panel -->
+              <div class="sidebar-panel">
+                <div class="panel-header">
+                  <span class="panel-title">
+                    <i class="fa-solid fa-sliders icon-forest"></i>
+                    <span>Sort Classes</span>
+                  </span>
+                  <span class="panel-hint">{{ sortOrder === 'asc' ? 'A–Z / Low' : 'Z–A / High' }}</span>
+                </div>
+
+                <div class="sort-list">
+                  <button
+                    v-for="opt in sortOptions"
+                    :key="opt.key"
+                    type="button"
+                    class="sort-option-btn"
+                    :class="{ active: sortAttribute === opt.key }"
+                    v-on:click="sortAttribute = opt.key"
+                  >
+                    <span>{{ opt.label }}</span>
+                    <i v-if="sortAttribute === opt.key" class="fa-solid fa-check icon-forest"></i>
+                  </button>
+                </div>
+
+                <div class="sort-order-toggle" role="group" aria-label="Sort direction">
+                  <button
+                    type="button"
+                    class="order-segment"
+                    :class="{ active: sortOrder === 'asc' }"
+                    v-on:click="sortOrder = 'asc'"
+                  >
+                    <i class="fa-solid fa-arrow-up"></i>
+                    <span>Ascending</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="order-segment"
+                    :class="{ active: sortOrder === 'desc' }"
+                    v-on:click="sortOrder = 'desc'"
+                  >
+                    <i class="fa-solid fa-arrow-down"></i>
+                    <span>Descending</span>
+                  </button>
+                </div>
+              </div>
             </aside>
 
             <div class="catalog-main">

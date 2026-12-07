@@ -755,3 +755,96 @@ button:disabled {
   align-items: center;
   gap: 0.45rem;
 }
+
+/* Sidebar Panels & Sort Controls */
+.sidebar-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.panel-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.panel-hint {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.sort-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sort-option-btn {
+  width: 100%;
+  padding: 0.48rem 0.7rem;
+  border-radius: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.sort-option-btn:hover {
+  background-color: var(--bg-linen);
+  color: var(--ink);
+}
+
+.sort-option-btn.active {
+  background-color: var(--sage-bg);
+  color: var(--forest-hover);
+  font-weight: 600;
+}
+
+.sort-order-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background-color: var(--bg-stone);
+  border-radius: var(--radius-sm);
+}
+
+.order-segment {
+  padding: 0.42rem 0.5rem;
+  border-radius: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: all 0.14s ease;
+}
+
+.order-segment:hover {
+  color: var(--ink);
+}
+
+.order-segment.active {
+  background-color: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
