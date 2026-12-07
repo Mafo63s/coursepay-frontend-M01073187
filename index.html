@@ -155,6 +155,14 @@
               <span>
                 Showing <strong>{{ displayedLessons.length }}</strong> of {{ allLessonsCache.length || lessons.length }} classes
               </span>
+              <button
+                v-if="hasActiveFilters"
+                type="button"
+                class="text-link-btn"
+                v-on:click="resetAllFilters"
+              >
+                Reset all
+              </button>
             </div>
           </div>
 
@@ -222,12 +230,33 @@
             </aside>
 
             <div class="catalog-main">
+              <div v-if="hasActiveFilters" class="active-filter-banner">
+                <div class="filter-tags">
+                  <span class="filter-label">Active query:</span>
+                  <span v-if="searchQuery.trim()" class="filter-chip">
+                    &ldquo;{{ searchQuery.trim() }}&rdquo; (via /search API)
+                  </span>
+                  <span v-if="selectedCategory !== 'All'" class="filter-chip">
+                    {{ selectedCategory }}
+                  </span>
+                  <span v-if="selectedLocation !== 'All'" class="filter-chip">
+                    {{ selectedLocation }}
+                  </span>
+                </div>
+                <button type="button" class="text-link-btn" v-on:click="resetAllFilters">
+                  Clear filters
+                </button>
+              </div>
+
               <div v-if="displayedLessons.length === 0" class="state-card">
                 <i class="fa-solid fa-book-open state-icon"></i>
                 <h3 class="empty-title">No matching classes found</h3>
                 <p class="state-text">
                   Try clearing your current search or filters to view all ten weekly enrichment cohorts.
                 </p>
+                <button type="button" class="btn-primary" v-on:click="resetAllFilters">
+                  Show All Classes
+                </button>
               </div>
 
               <div v-else class="lessons-grid">

@@ -29,6 +29,7 @@ createApp({
       ],
       selectedLesson: null,
       toastMessage: '',
+      searchTimer: null,
       checkoutForm: {
         name: '',
         phone: ''
@@ -51,6 +52,14 @@ createApp({
     },
     cartTotalPrice() {
       return this.cart.reduce((total, item) => total + item.lesson.price * item.spaces, 0);
+    },
+    hasActiveFilters() {
+      return (
+        this.searchQuery.trim().length > 0 ||
+        this.selectedTeacherId !== 'All' ||
+        this.selectedCategory !== 'All' ||
+        this.selectedLocation !== 'All'
+      );
     },
     displayedLessons() {
       const filtered = this.lessons.filter((lesson) => {
@@ -135,10 +144,49 @@ createApp({
       }
     },
     onSearchInput() {
-      // Backend search handler connected in Commit #9
+      if (this.searchTimer) {
+        clearTimeout(this.searchTimer);
+      }
+
+      const trimmed = this.searchQuery.trim();
+      if (!trimmed) {
+        this.selectedTeacherId = 'All';
+        this.lessons = [...this.allLessonsCache];
+        return;
+      }
+
+      this.searchTimer = setTimeout(() => {
+        this.selectedTeacherId = 'All';
+        fetch(`${this.apiBaseUrl}/search?q=${encodeURIComponent(trimmed)}`)
+          .then((res) => {
+            if (!res.ok) {
+              throw new Error(`Search request failed (${res.status})`);
+            }
+            return res.json();
+          })
+          .then((results) => {
+            this.lessons = this.applyCartReservations(results);
+          })
+          .catch((err) => {
+            console.error('Backend search error:', err);
+          });
+      }, 220);
     },
     clearSearch() {
       this.searchQuery = '';
+      if (this.searchTimer) {
+        clearTimeout(this.searchTimer);
+      }
+      if (this.selectedTeacherId === 'All') {
+        this.lessons = [...this.allLessonsCache];
+      }
+    },
+    resetAllFilters() {
+      this.searchQuery = '';
+      this.selectedTeacherId = 'All';
+      this.selectedCategory = 'All';
+      this.selectedLocation = 'All';
+      this.lessons = [...this.allLessonsCache];
     },
     addToCart(lesson) {
       // Full cart space management implemented in Commit #12
