@@ -470,6 +470,53 @@
             </div>
           </div>
         </section>
+
+        <!-- Warm Linen Editorial Parent Reviews Section -->
+        <section id="parent-reviews" class="reviews-section">
+          <div class="container">
+            <div class="reviews-header">
+              <div>
+                <p class="eyebrow">Parent Perspectives</p>
+                <h2 class="section-title">Trusted by families across ten London boroughs</h2>
+              </div>
+              <div class="reviews-summary tabular-nums">
+                <strong>4.9 / 5.0</strong> average rating across verified London cohorts
+              </div>
+            </div>
+
+            <div class="reviews-grid">
+              <blockquote class="review-card">
+                <p class="review-quote">
+                  &ldquo;Before joining Kwame Osei&rsquo;s Robotics class in Camden, my daughter was hesitant with circuits. With only five students in the studio, she wired and programmed her own ultrasonic rover in a single term.&rdquo;
+                </p>
+                <footer class="review-author">
+                  <strong>Dr. Sarah Jenkins</strong>
+                  <span>Parent &middot; Camden Robotics Cohort</span>
+                </footer>
+              </blockquote>
+
+              <blockquote class="review-card">
+                <p class="review-quote">
+                  &ldquo;Booking takes thirty seconds and cohort spaces update immediately. My son looked forward to Tomas Novak&rsquo;s Westminster chess sessions every Monday and went on to win his school tournament.&rdquo;
+                </p>
+                <footer class="review-author">
+                  <strong>Marcus Thorne</strong>
+                  <span>Parent &middot; Westminster Chess Academy</span>
+                </footer>
+              </blockquote>
+
+              <blockquote class="review-card">
+                <p class="review-quote">
+                  &ldquo;Priya Nair brings genuine laboratory discipline and warmth to Greenwich Chemistry Explorers. Every week comes with well-planned experiments and clear feedback.&rdquo;
+                </p>
+                <footer class="review-author">
+                  <strong>Amira Patel</strong>
+                  <span>Parent &middot; Greenwich Science Lab</span>
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+        </section>
       </div>
 
       <!-- VIEW 2: Dedicated Shopping Cart & Checkout Page -->
@@ -681,6 +728,19 @@
         </div>
       </div>
     </main>
+
+    <!-- Quiet Editorial Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <span class="footer-brand">Coursepay</span> &middot; London After-School Enrichment Network
+        </div>
+        <div class="footer-links">
+          <button type="button" class="footer-link" v-on:click="openCatalogView">Activities</button>
+          <a href="#parent-reviews" class="footer-link" v-on:click="openCatalogView">Reviews</a>
+        </div>
+      </div>
+    </footer>
 
     <!-- Bottom-Right Reservation Toast -->
     <div v-if="toastMessage && !showCart" class="toast-banner" role="status">

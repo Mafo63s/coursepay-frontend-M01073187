@@ -1621,3 +1621,147 @@ button:disabled {
   gap: 0.5rem;
   color: var(--ink);
 }
+
+/* Editorial Parent Reviews & Quiet Footer */
+.reviews-section {
+  background-color: var(--bg-stone);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 4rem 0;
+}
+
+.reviews-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .reviews-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.reviews-summary {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.reviews-summary strong {
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 820px) {
+  .reviews-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.review-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.review-quote {
+  font-size: 0.88rem;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+.review-author {
+  border-top: 1px solid var(--border-soft);
+  padding-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.78rem;
+}
+
+.review-author strong {
+  color: var(--ink);
+}
+
+.review-author span {
+  color: var(--muted);
+}
+
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-linen);
+  padding: 1.75rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .footer-inner {
+    flex-direction: row;
+  }
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.footer-link {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 580px) {
+  .primary-nav {
+    gap: 0.85rem;
+  }
+  .nav-link {
+    font-size: 0.78rem;
+  }
+  .cart-toggle-btn {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.78rem;
+  }
+  .lesson-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lesson-actions {
+    justify-content: flex-end;
+  }
+}
