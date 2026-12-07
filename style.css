@@ -1006,3 +1006,53 @@ button:disabled {
   color: var(--forest);
   font-weight: 500;
 }
+
+/* Reservation Toast Notification */
+.toast-banner {
+  position: fixed;
+  bottom: 1.35rem;
+  right: 1.35rem;
+  z-index: 35;
+  background-color: var(--ink);
+  color: #ffffff;
+  border: 1px solid #32302c;
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1rem;
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 24rem;
+}
+
+.toast-copy {
+  min-width: 0;
+}
+
+.toast-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.toast-sub {
+  font-size: 0.74rem;
+  color: var(--border-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 11.5rem;
+}
+
+.toast-cta {
+  padding: 0.42rem 0.75rem;
+  font-size: 0.76rem;
+}
+
+.toast-close {
+  color: var(--subtle);
+  padding: 0.25rem;
+}
+
+.toast-close:hover {
+  color: #ffffff;
+}

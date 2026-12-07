@@ -43,6 +43,7 @@ createApp({
       ],
       selectedLesson: null,
       toastMessage: '',
+      toastTimer: null,
       searchTimer: null,
       checkoutForm: {
         name: '',
@@ -279,8 +280,50 @@ createApp({
       this.lessons = [...this.allLessonsCache];
     },
     addToCart(lesson) {
-      // Full cart space management implemented in Commit #12
-      if (!lesson || lesson.spaces <= 0) return;
+      if (!lesson || lesson.spaces <= 0) {
+        return;
+      }
+
+      this.adjustLessonSpaces(lesson._id, -1);
+
+      const existing = this.cart.find((item) => item.lesson._id === lesson._id);
+      if (existing) {
+        existing.spaces += 1;
+      } else {
+        const canonical =
+          this.allLessonsCache.find((l) => l._id === lesson._id) || lesson;
+        this.cart.push({
+          lesson: canonical,
+          spaces: 1
+        });
+      }
+
+      this.toastMessage = `${lesson.subject} (${lesson.location})`;
+      if (this.toastTimer) {
+        clearTimeout(this.toastTimer);
+      }
+      this.toastTimer = setTimeout(() => {
+        this.toastMessage = '';
+      }, 4000);
+    },
+    adjustLessonSpaces(lessonId, delta) {
+      const targetActive = this.lessons.find((l) => l._id === lessonId);
+      const targetCached = this.allLessonsCache.find((l) => l._id === lessonId);
+
+      if (targetActive) {
+        targetActive.spaces = Math.max(0, targetActive.spaces + delta);
+      }
+      if (targetCached && targetCached !== targetActive) {
+        targetCached.spaces = Math.max(0, targetCached.spaces + delta);
+      }
+      if (
+        this.selectedLesson &&
+        this.selectedLesson._id === lessonId &&
+        this.selectedLesson !== targetActive &&
+        this.selectedLesson !== targetCached
+      ) {
+        this.selectedLesson.spaces = Math.max(0, this.selectedLesson.spaces + delta);
+      }
     },
     getImageUrl(filename) {
       return `${this.apiBaseUrl}/images/${filename}`;

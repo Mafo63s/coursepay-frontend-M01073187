@@ -472,6 +472,29 @@
         </section>
       </div>
     </main>
+
+    <!-- Bottom-Right Reservation Toast -->
+    <div v-if="toastMessage && !showCart" class="toast-banner" role="status">
+      <div class="toast-copy">
+        <div class="toast-title">Added to Shopping Cart</div>
+        <div class="toast-sub">{{ toastMessage }}</div>
+      </div>
+      <button
+        type="button"
+        class="btn-primary toast-cta"
+        v-on:click="showCart = true; toastMessage = ''"
+      >
+        Open Cart ({{ cartTotalSpaces }})
+      </button>
+      <button
+        type="button"
+        class="toast-close"
+        v-on:click="toastMessage = ''"
+        aria-label="Dismiss notification"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
   </div>
 
   <script src="app.js"></script>
