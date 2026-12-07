@@ -804,6 +804,74 @@
         </div>
       </div>
     </div>
+
+    <!-- Order Confirmation Modal -->
+    <div
+      v-if="orderConfirmation"
+      class="modal-backdrop"
+      v-on:click.self="orderConfirmation = null"
+    >
+      <div
+        class="confirmation-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Order Confirmation"
+      >
+        <div class="confirmation-icon-badge">
+          <i class="fa-solid fa-check"></i>
+        </div>
+
+        <div class="confirmation-header">
+          <h3 class="detail-title">Order Submitted &amp; Confirmed</h3>
+          <p class="checkout-subtitle">
+            Your after-school cohort spaces have been saved to MongoDB Atlas.
+          </p>
+        </div>
+
+        <div class="confirmation-receipt">
+          <div class="receipt-row receipt-ref">
+            <span>Order Reference</span>
+            <span class="receipt-mono">{{ orderConfirmation.orderId }}</span>
+          </div>
+          <div class="receipt-row">
+            <span>Student / Parent</span>
+            <strong>{{ orderConfirmation.order.name }}</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Phone</span>
+            <span class="receipt-mono">{{ orderConfirmation.order.phone }}</span>
+          </div>
+          <div class="receipt-row">
+            <span>Total Spaces</span>
+            <strong class="tabular-nums">{{ orderConfirmation.order.spaces }}</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Total Paid</span>
+            <strong class="tabular-nums">&pound;{{ orderConfirmation.order.totalPrice }}</strong>
+          </div>
+
+          <div v-if="orderConfirmation.order.items && orderConfirmation.order.items.length" class="receipt-items">
+            <div class="receipt-items-label">Booked Classes</div>
+            <div
+              v-for="(booked, idx) in orderConfirmation.order.items"
+              :key="idx"
+              class="receipt-item-line"
+            >
+              <span>{{ booked.subject }} ({{ booked.location }}) &times; {{ booked.spaces }}</span>
+              <strong class="tabular-nums">&pound;{{ booked.price * booked.spaces }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-primary checkout-submit-btn"
+          v-on:click="orderConfirmation = null"
+        >
+          Return to Classes
+        </button>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>

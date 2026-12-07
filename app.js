@@ -373,7 +373,88 @@ createApp({
       this.checkoutTouched[field] = true;
     },
     submitCheckout() {
-      // Order POST and lesson spaces PUT connected in Commit #16
+      if (!this.canCheckout || this.submittingOrder) {
+        return;
+      }
+
+      this.submittingOrder = true;
+      this.checkoutError = '';
+
+      const cartSnapshot = [...this.cart];
+      const lessonIDs = [];
+      const items = cartSnapshot.map((entry) => {
+        for (let i = 0; i < entry.spaces; i += 1) {
+          lessonIDs.push(entry.lesson._id);
+        }
+        return {
+          lessonId: entry.lesson._id,
+          subject: entry.lesson.subject,
+          location: entry.lesson.location,
+          price: entry.lesson.price,
+          spaces: entry.spaces
+        };
+      });
+
+      const orderPayload = {
+        name: this.checkoutForm.name.trim(),
+        phone: this.checkoutForm.phone.trim(),
+        lessonIDs,
+        spaces: this.cartTotalSpaces,
+        items,
+        totalPrice: this.cartTotalPrice
+      };
+
+      let savedOrderResponse = null;
+
+      fetch(`${this.apiBaseUrl}/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderPayload)
+      })
+        .then((res) =>
+          res.json().then((body) => {
+            if (!res.ok) {
+              throw new Error(body.error || 'Failed to submit order.');
+            }
+            return body;
+          })
+        )
+        .then((orderData) => {
+          savedOrderResponse = orderData;
+
+          const putRequests = cartSnapshot.map((entry) =>
+            fetch(`${this.apiBaseUrl}/lessons/${encodeURIComponent(entry.lesson._id)}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ spaces: entry.lesson.spaces })
+            }).then((putRes) => {
+              if (!putRes.ok) {
+                throw new Error(`Failed to update spaces for ${entry.lesson.subject}`);
+              }
+              return putRes.json();
+            })
+          );
+
+          return Promise.all(putRequests);
+        })
+        .then(() => {
+          cartSnapshot.forEach((entry) => {
+            this.fetchLessonEnrolment(entry.lesson._id);
+          });
+
+          this.orderConfirmation = savedOrderResponse;
+          this.cart = [];
+          this.checkoutForm = { name: '', phone: '' };
+          this.checkoutTouched = { name: false, phone: false };
+          this.showCart = false;
+        })
+        .catch((err) => {
+          console.error('Checkout submission error:', err);
+          this.checkoutError = err.message || 'Unable to submit order. Please try again.';
+        })
+        .finally(() => {
+          this.submittingOrder = false;
+        });
     },
     getImageUrl(filename) {
       return `${this.apiBaseUrl}/images/${filename}`;
